@@ -1,133 +1,137 @@
-E-Commerce Microservices Project
-Project Description
+# E-Commerce Microservices Project
 
-This project is a Microservices-based E-Commerce Backend System developed using Spring Boot.
-The application demonstrates how multiple backend services work together using an API Gateway and JWT Authentication.
+## 📌 Project Description
 
-In this system, users can register, login, and manage inventory items securely. All requests are handled through a central API Gateway.
+SmartShop is a **Microservices-based E-Commerce Backend System** developed using **Spring Boot**.  
+The project demonstrates how multiple backend services communicate securely using an **API Gateway** and **JWT Authentication**.
 
-Architecture
+Users can register, login, and manage inventory items through a centralized gateway.
+
+---
+
+## 🏗 Architecture
+
 Client
-   |
+|
 API Gateway (Port 5000)
-   |
--------------------------------
-|                             |
-Auth Service            Inventory Service
-(Port 5001)             (Port 5002)
+|
+| |
+Auth Service Inventory Service
+(Port 5001) (Port 5002)
 
 
-Clients communicate only with the API Gateway.
+- Clients communicate only with the API Gateway.
+- Gateway routes requests to internal services.
+- JWT token validation happens at the gateway level.
 
-Gateway forwards requests to respective services.
+---
 
-JWT token is validated before accessing protected APIs.
+## 🛠 Technologies Used
 
-Technologies Used
+- Spring Boot
+- Spring Security
+- Spring Cloud Gateway
+- JWT Authentication
+- Spring Data JPA
+- MySQL
+- Swagger OpenAPI
+- Docker
+- Maven
 
-Spring Boot
+---
 
-Spring Security
+## 🔐 Services
 
-Spring Cloud Gateway
+### 1️⃣ Auth Service (Port 5001)
 
-JWT Authentication
+Handles authentication and JWT generation.
 
-Spring Data JPA
+#### Features
+- User Registration
+- User Login
+- Password Hashing (BCrypt)
+- JWT Token Generation
+- Token Validation
 
-MySQL Database
+#### APIs
 
-Swagger (API Testing)
+| Method | Endpoint | Description |
+|--------|---------|-------------|
+| POST | `/auth/register` | Register user |
+| POST | `/auth/login` | Login and generate token |
+| GET | `/auth/validate` | Validate JWT token |
 
-Docker
+---
 
-Services
-1. Auth Service (Port 5001)
-
-Handles user authentication.
-
-Features
-
-User Registration
-
-User Login
-
-JWT Token Generation
-
-Token Validation
-
-APIs
-
-POST /auth/register
-
-POST /auth/login
-
-GET /auth/validate
-
-2. Inventory Service (Port 5002)
+### 2️⃣ Inventory Service (Port 5002)
 
 Manages inventory items.
 
-Features
+#### Features
+- Create item
+- Update item
+- View items
+- Delete item (Admin only)
 
-Add item
+#### APIs
 
-Update item
+| Method | Endpoint | Description |
+|--------|---------|-------------|
+| POST | `/inventory` | Add item |
+| GET | `/inventory` | Get all items |
+| GET | `/inventory/{id}` | Get item by ID |
+| PUT | `/inventory/{id}` | Update item |
+| DELETE | `/inventory/{id}` | Delete item |
 
-View items
+---
 
-Delete item (Admin only)
+### 3️⃣ API Gateway (Port 5000)
 
-APIs
+Acts as the main entry point.
 
-POST /inventory
+#### Responsibilities
+- Request routing
+- JWT validation
+- Unauthorized access blocking
+- Role-based authorization
 
-GET /inventory
+#### Routing
 
-GET /inventory/{id}
+| Gateway Path | Service |
+|-------------|---------|
+| `/auth/**` | Auth Service |
+| `/inventory/**` | Inventory Service |
 
-PUT /inventory/{id}
+---
 
-DELETE /inventory/{id}
+## 🔒 Security
 
-3. API Gateway (Port 5000)
+- Passwords stored using BCrypt hashing.
+- JWT token required for protected APIs.
+- Only authenticated users can create/update items.
+- Only ADMIN users can delete items.
 
-Acts as the entry point for all requests.
+---
 
-Responsibilities
+## ▶️ How to Run the Project
 
-Routes requests to services
+### Step 1 — Create Databases
 
-Validates JWT tokens
-
-Blocks unauthorized access
-
-Security
-
-Passwords are stored using BCrypt hashing.
-
-JWT token is required for protected APIs.
-
-Only logged-in users can create or update items.
-
-Only ADMIN users can delete items.
-
-How to Run the Project
-Step 1 – Create Databases
-
-Create two MySQL databases:
+Create MySQL databases:
 
 smartshop_auth
 smartshop_inventory
 
-Step 2 – Run Services
 
-Run each project using:
+---
 
+### Step 2 — Run Services
+
+Run each service individually:
+
+```bash
 mvn spring-boot:run
-
-
-Start services in this order:
+Start services in order:
 
 Auth Service
 
@@ -135,37 +139,34 @@ Inventory Service
 
 API Gateway
 
-Testing Steps
+🧪 Testing Flow
+Register user:
 
-Register a user using /auth/register
+POST http://localhost:5000/auth/register
+Login:
 
-Login using /auth/login
+POST http://localhost:5000/auth/login
+Copy JWT token from response.
 
-Copy the JWT token received
+Add header in requests:
 
-Add token in header:
+Authorization: Bearer <JWT_TOKEN>
+Access inventory APIs via Gateway.
 
-Authorization: Bearer <token>
-
-
-Access inventory APIs through Gateway.
-
-Swagger API Documentation
-
+📑 Swagger Documentation
 Auth Service:
+
 http://localhost:5001/swagger-ui/index.html
-
 Inventory Service:
+
 http://localhost:5002/swagger-ui/index.html
+🎯 Learning Outcomes
+Microservices Architecture
 
-Learning Outcomes
+API Gateway pattern
 
-Understanding Microservices Architecture
-
-API Gateway concept
-
-JWT authentication
+JWT Authentication
 
 Role-based access control
 
-Secure backend development
+Secure backend design
